@@ -1,7 +1,9 @@
 import subprocess
 
 
-def run_command(args: list[str]) -> str:
+def run_command(args: list[str] | str) -> str:
+    if isinstance(args, str):
+        args = args.split(" ")
     result = subprocess.run(args, check=True, capture_output=True, text=True)
     if result.stderr:
         Exception(result.stderr)
