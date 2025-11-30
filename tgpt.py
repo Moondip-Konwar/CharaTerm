@@ -1,5 +1,6 @@
 import os
-import subprocess
+
+import utils
 
 
 class TGPT:
@@ -9,15 +10,6 @@ class TGPT:
 
     def ask(self, prompt: str) -> str:
         self.chat_history.append(f"USER: {prompt}")
-        result = subprocess.run(
-            [
-                "tgpt",
-                "--quiet",
-                "\n".join(self.chat_history),
-            ],
-            capture_output=True,
-            check=True,
-            text=True,
-        )
-        self.chat_history.append(f"YOU: {result.stdout}")
-        return result.stdout
+        result = utils.run_command(["tgpt", "--quiet", "\n".join(self.chat_history)])
+        self.chat_history.append(f"YOU: {result}")
+        return result
