@@ -7,7 +7,7 @@ from tgpt import TGPT
 
 with open("preprompt.txt", "r") as file:
     preprompt = file.read()
-tgpt = TGPT(provider="phind", preprompt=preprompt)
+tgpt = TGPT(provider="sky", preprompt=preprompt)
 size: tuple[int, int] = os.get_terminal_size()
 
 
