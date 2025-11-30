@@ -9,10 +9,13 @@ tgpt = TGPT()
 size: tuple[int, int] = os.get_terminal_size()
 
 
-print(size[0], size[1])
 img = os.path.expanduser("~/Documents/Untitled.png")
+
+img_width = size[0]
+img_height = size[1]
+
 while True:
-    cmd = f"jp2a --color --width={size[0] // 1.5} '{img}'"
+    cmd = f"jp2a --color --height={img_height - 8} '{img}'"
 
     prompt = input("\n> ")
     utils.clear_screen()
