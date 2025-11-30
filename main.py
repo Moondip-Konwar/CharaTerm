@@ -5,7 +5,9 @@ import time
 import utils
 from tgpt import TGPT
 
-tgpt = TGPT()
+with open("preprompt.txt", "r") as file:
+    preprompt = file.read()
+tgpt = TGPT(provider="phind", preprompt=preprompt)
 size: tuple[int, int] = os.get_terminal_size()
 
 
