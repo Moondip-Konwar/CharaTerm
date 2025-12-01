@@ -1,3 +1,6 @@
+import argparse
+from pathlib import Path
+
 from display import DisplayManager
 from tgpt import TGPT
 
@@ -22,8 +25,19 @@ def parse_prompt(prompt: str) -> str:
     return prompt
 
 
-# Initial greeting on statup
+# Init
 def init():
+
+    # Arguments
+    parser = argparse.ArgumentParser(
+        prog="cli-chimera",
+    )
+    parser.add_argument("--session", type=Path, help="Path to the session log file")
+    args = parser.parse_args()
+    if args.session:
+        tgpt.session_file = args.session
+
+    # Greeting
     response = tgpt.ask("The terminal just started up. Do a greeting.")
     display_manager.show_response(response)
 
