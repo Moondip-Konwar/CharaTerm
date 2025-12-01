@@ -45,13 +45,10 @@ def parse_response(response: str) -> dict[str, str]:
 
     for word in words:
         if is_emotion(word):
-            print(f"{word} is emotion")
             current_emotion = clean_emotion(word)
-            print(f"current_emotion is set to {current_emotion}")
             continue
         if not current_emotion in result:
             result[current_emotion] = ""
-            print(f"Initialised new current emotion {current_emotion}")
 
         result[current_emotion] += " " + word
 
