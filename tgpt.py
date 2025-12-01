@@ -25,7 +25,7 @@ class TGPT:
     def ask(self, prompt: str) -> str:
         self.chat_history.append(f"USER: {prompt}")
         result = utils.run_command(
-            ["tgpt", "--quiet", "\n".join(self.chat_history)]
+            ["tgpt", "--quiet", "\n".join(self.chat_history)], shell=False
         ).stdout
         self.chat_history.append(f"YOU: {result}")
         self.save_session()

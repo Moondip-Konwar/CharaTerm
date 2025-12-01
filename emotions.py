@@ -41,9 +41,10 @@ def parse_response(response: str) -> dict[str, str]:
     # [emotion]... ... [emotion] .. .... -> {emotion: "... ...", emotion: "... ..."}
     words: list[str] = response.split(" ")
     result: dict[str, str] = {}
-    current_emotion: str = "Init"
+    current_emotion: str = ""
 
     for word in words:
+        word = word.strip()
         if is_emotion(word):
             current_emotion = clean_emotion(word)
             continue
