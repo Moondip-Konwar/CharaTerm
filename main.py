@@ -13,6 +13,7 @@ tgpt = TGPT(provider="sky", preprompt=preprompt)
 display_manager = DisplayManager()
 
 
+# Prompt
 def parse_prompt(prompt: str) -> str:
 
     # SEND |apple.txt\
@@ -25,10 +26,8 @@ def parse_prompt(prompt: str) -> str:
     return prompt
 
 
-# Init
-def init():
-
-    # Arguments
+# Arguments
+def parse_arguments():
     parser = argparse.ArgumentParser(
         prog="cli-chimera",
     )
@@ -46,6 +45,12 @@ def init():
         tgpt.session_file = args.session
     if args.provider:
         tgpt.set_provider(args.provider)
+
+
+# Init
+def init():
+    # Arguments
+    parse_arguments()
 
     # Greeting
     response = tgpt.ask("The terminal just started up. Do a greeting.")
