@@ -61,7 +61,7 @@ def init():
 def main():
     init()
     while True:
-        prompt = input("> ")
+        prompt = input("\n>> ")
         prompt = parse_prompt(prompt)
         reponse = tgpt.ask(prompt)
         display_manager.show_response(reponse)
