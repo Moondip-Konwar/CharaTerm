@@ -2,7 +2,6 @@ import argparse
 from pathlib import Path
 
 from display import DisplayManager
-from server import SocketChatServer
 from tgpt import TGPT
 
 # Initialize TGPT
@@ -12,9 +11,6 @@ tgpt = TGPT(provider="sky", preprompt=preprompt)
 
 # Initialize DisplayManager
 display_manager = DisplayManager()
-
-# Initialize SocketChatServer
-socket_server = SocketChatServer()
 
 
 # Prompt
@@ -53,12 +49,6 @@ def parse_arguments():
 
 # Init
 def init():
-    # Socket server
-    socket_server.setup()
-    assert socket_server.sock is not None
-    socket_server.conn, _ = socket_server.sock.accept()
-    print("[Server] Client connected.")
-
     # Arguments
     parse_arguments()
 
@@ -71,8 +61,7 @@ def init():
 def main():
     init()
     while True:
-        # prompt = input("> ")
-        prompt = socket_server.receive_message()
+        prompt = input("> ")
         prompt = parse_prompt(prompt)
         reponse = tgpt.ask(prompt)
         display_manager.show_response(reponse)
