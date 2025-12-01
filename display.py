@@ -11,6 +11,7 @@ class DisplayManager:
         leave_lines: int = 10,  # Number to lines to leave below the image; affects img height
         emotions_dir: str = "assets/emotions",
         typewrite_speed: float = 0.02,  # Delay between each character
+        image_file_extension: str = "jpg",
     ) -> None:
 
         # Size Properties
@@ -19,6 +20,7 @@ class DisplayManager:
 
         # Image Properties
         self.emotions_dir: str = emotions_dir
+        self.image_file_extension: str = image_file_extension
 
         # Reponse Properties
         self.parsed_response: dict[str, str] = {}
@@ -27,7 +29,7 @@ class DisplayManager:
     def render_ascii_image(self, emotion_image: str) -> None:
         emotion_image_path: str = os.path.join(self.emotions_dir, emotion_image)
         if not os.path.isfile(emotion_image_path):
-            ValueError(f"{emotion_image_path} is not a valid file.")
+            Exception(f"{emotion_image_path} is not a valid file.")
             return
 
         cmd = f"jp2a --color --height={self.img_height} '{emotion_image_path}'"
@@ -51,6 +53,6 @@ class DisplayManager:
         for current_emotion in self.parsed_response:
             # utils.clear_screen()
             print(current_emotion)
-            self.render_ascii_image(f"{current_emotion}.png")
+            self.render_ascii_image(f"{current_emotion}.{self.image_file_extension}")
             self.typewrite_text(self.parsed_response[current_emotion])
             input("...")
