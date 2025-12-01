@@ -17,6 +17,7 @@ size: tuple[int, int] = os.get_terminal_size()
 img_width = size[0]
 img_height = size[1]
 
+
 # Main loop
 def main():
     while True:
@@ -24,11 +25,9 @@ def main():
 
         prompt = input("\n> ")
         utils.clear_screen()
-        result = subprocess.run(
+        result = utils.run_command(
             cmd,
-            check=True,
             capture_output=True,
-            text=True,
             shell=True,
         )
         print(result.stdout)
@@ -38,5 +37,6 @@ def main():
             time.sleep(0.02)
             print(response[chr], end="", flush=True)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
