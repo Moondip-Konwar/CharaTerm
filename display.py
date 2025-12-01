@@ -55,4 +55,7 @@ class DisplayManager:
             print(current_emotion)
             self.render_ascii_image(f"{current_emotion}.{self.image_file_extension}")
             self.typewrite_text(self.parsed_response[current_emotion])
-            input("...")
+            if len(self.parsed_response.keys()) > 1:
+                for i in range(4):
+                    time.sleep(1)
+                    print(".", end="", flush=True)
