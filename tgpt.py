@@ -10,9 +10,16 @@ class TGPT:
         provider: str = "phind",
         session_file: str | None = None,
     ) -> None:
+
+        # Variables
         self.chat_history: list[str] = [preprompt]
         self.session_file = session_file
+
+        # Setup funcs
         self.load_session()
+        self.set_provider(provider)
+
+    def set_provider(self, provider: str):
         os.environ["AI_PROVIDER"] = provider
 
     def ask(self, prompt: str) -> str:

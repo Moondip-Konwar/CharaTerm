@@ -32,10 +32,20 @@ def init():
     parser = argparse.ArgumentParser(
         prog="cli-chimera",
     )
-    parser.add_argument("--session", type=Path, help="Path to the session log file")
+    parser.add_argument(
+        "--session", default=None, type=Path, help="Path to the session log file"
+    )
+    parser.add_argument(
+        "--provider",
+        default=None,
+        type=str,
+        help="Select a provider. You can view the available providers by using tgpt --help",
+    )
     args = parser.parse_args()
     if args.session:
         tgpt.session_file = args.session
+    if args.provider:
+        tgpt.set_provider(args.provider)
 
     # Greeting
     response = tgpt.ask("The terminal just started up. Do a greeting.")
