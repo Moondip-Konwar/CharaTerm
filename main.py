@@ -54,7 +54,9 @@ def init():
     parse_arguments()
 
     # Greeting
-    response = tgpt.ask("The terminal just started up. Do a greeting.")
+    response = tgpt.ask(
+        "The user just started the program. Do a greeting.", is_system_prompt=True
+    )
     display_manager.show_response(response)
 
 

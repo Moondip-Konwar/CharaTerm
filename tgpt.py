@@ -22,8 +22,12 @@ class TGPT:
     def set_provider(self, provider: str):
         os.environ["AI_PROVIDER"] = provider
 
-    def ask(self, prompt: str) -> str:
-        self.chat_history.append(f"USER: {prompt}")
+    def ask(self, prompt: str, is_system_prompt: bool = False) -> str:
+        if is_system_prompt:
+            self.chat_history.append(f"SYSTEM: {prompt}")
+        else:
+            self.chat_history.append(f"USER: {prompt}")
+
         result = utils.run_command(
             ["tgpt", "--quiet", "\n".join(self.chat_history)], shell=False
         ).stdout
