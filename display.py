@@ -11,7 +11,7 @@ class DisplayManager:
         leave_lines: int = 10,  # Number to lines to leave below the image; affects img height
         emotions_dir: str = "assets/emotions",
         typewrite_speed: float = 0.02,  # Delay between each character
-        image_file_extension: str = "jpg",
+        image_file_extension: str = "png",
     ) -> None:
 
         # Size Properties
@@ -53,8 +53,11 @@ class DisplayManager:
 
         for current_emotion in self.parsed_response:
             utils.clear_screen()
-            print(current_emotion)
-            self.render_ascii_image(f"{current_emotion}.{self.image_file_extension}")
+            print()  # Do not remove
+            self.render_ascii_image(
+                f"{current_emotion}_catpucchin.{self.image_file_extension}"
+            )
+            print()
             self.typewrite_text(self.parsed_response[current_emotion])
             if (
                 len(self.parsed_response.keys()) > 1
