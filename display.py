@@ -32,7 +32,8 @@ class DisplayManager:
             Exception(f"{emotion_image_path} is not a valid file.")
             return
 
-        cmd = f"jp2a --color --height={self.img_height} '{emotion_image_path}'"
+        # cmd = f"jp2a --color --height={self.img_height} '{emotion_image_path}'"
+        cmd = f"chafa --fill=block --symbols=block --size=x{self.img_height} '{emotion_image_path}'"
         _result = utils.run_command(
             cmd,
             capture_output=False,
