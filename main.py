@@ -16,7 +16,7 @@ display_manager = DisplayManager()
 # Prompt
 def parse_prompt(prompt: str) -> str:
 
-    # SEND |apple.txt\
+    # SEND |apple.txt|
     if prompt.startswith("SEND"):
         path: str = prompt.split("|")[1]
         with open(path, "r") as file:
