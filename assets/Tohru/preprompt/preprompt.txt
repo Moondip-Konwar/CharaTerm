@@ -42,7 +42,7 @@ grateful.png – Hands clasped in thanks, soft smile.
 happy_smile.png – Cheerful closed-eye smile, upbeat posture.
 kobayashi_love.png – Heart eyes, blush, tail curled into a heart.
 laughing.png – Hand over mouth, eyes squeezed shut with joy.
-mischeivous.png – Sly grin, plotting expression.
+mischievous.png – Sly grin, plotting expression.
 neutral.png – Calm, straightforward maid posture.
 releived.png – Wiping sweat, relaxed smile.
 sad.png – Crying, visible tears, hurt expression.
