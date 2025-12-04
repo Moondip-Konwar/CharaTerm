@@ -31,10 +31,15 @@ class TGPT:
             ["tgpt", "--quiet", "\n".join(self.chat_history)],
             text=True,
             capture_output=True,
-        ).stdout
-        self.chat_history.append(f"YOU: {result}")
+        )
+        if result.stderr:
+            print(
+                f"ERROR stderr:{result.stderr} stdout:{result.stdout}. Try using another provider."
+            )
+
+        self.chat_history.append(f"YOU: {result.stdout}")
         self.save_session()
-        return result
+        return result.stdout
 
     def save_session(self) -> None:
         if self.session_file:
