@@ -40,12 +40,21 @@ def parse_arguments():
         type=str,
         help="Select a provider. You can view the available providers by using tgpt --help",
     )
+    parser.add_argument(
+        "--color",
+        default=None,
+        type=str,
+        choices=["colored", "bw"],
+        help="Color pallete of the image.",
+    )
     args = parser.parse_args()
     if args.session:
         tgpt.session_file = args.session
         tgpt.load_session()
     if args.provider:
         tgpt.set_provider(args.provider)
+    if args.color:
+        display_manager.is_colored = True if args.color == "colored" else False
 
 
 # Init

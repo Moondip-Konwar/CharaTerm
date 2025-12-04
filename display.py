@@ -12,11 +12,18 @@ class DisplayManager:
         leave_lines: int = 10,  # Number to lines to leave below the image; affects img height
         character: Literal["Tohru", "Sora"] = "Tohru",
         typewrite_delay: float = 0.05,  # Delay between each character
+        clear_screen: bool = True,
+        is_colored: bool = True,
     ) -> None:
 
-        # Size Properties
+        # Image Properties
+        self.clear_screen: bool = clear_screen
+        self.is_colored: bool = is_colored
         self.terminal_size: tuple[int, int] = os.get_terminal_size()
         self.img_height: int = self.terminal_size[1] - leave_lines
+
+        print(self.terminal_size)
+        print(self.img_height)
 
         # Character Properties
         self.character = character
@@ -27,8 +34,16 @@ class DisplayManager:
         self.typewrite_delay: float = typewrite_delay
 
     def render_ascii_image(self, image_path: str) -> None:
+        colors = "full" if self.is_colored else "2"
         subprocess.run(
-            ["chafa", f"--size=x{self.img_height}", image_path],
+            [
+                "chafa",
+                "--format=symbols",
+                "--symbols=all",
+                f"--colors={colors}",
+                f"--size=x{self.img_height}",
+                image_path,
+            ],
             capture_output=False,
         )
 
@@ -59,7 +74,8 @@ class DisplayManager:
         for current_expression_image in processed_reponse:
 
             # Clear
-            utils.clear_screen()
+            if self.clear_screen:
+                utils.clear_screen()
             print()  # Do not remove
 
             # Render Image
