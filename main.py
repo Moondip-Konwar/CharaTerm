@@ -1,4 +1,5 @@
 import argparse
+import os
 from pathlib import Path
 
 from display import DisplayManager
@@ -50,7 +51,8 @@ def parse_arguments():
     args = parser.parse_args()
     if args.session:
         tgpt.session_file = args.session
-        tgpt.load_session()
+        if os.path.exists(args.session):
+            tgpt.load_session()
     if args.provider:
         tgpt.set_provider(args.provider)
     if args.color:
