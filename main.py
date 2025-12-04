@@ -5,13 +5,13 @@ from pathlib import Path
 from display import DisplayManager
 from tgpt import TGPT
 
+# Initialize DisplayManager
+display_manager = DisplayManager()
+
 # Initialize TGPT
 with open("preprompt.txt", "r") as file:
     preprompt = file.read()
-tgpt = TGPT(provider="sky", preprompt=preprompt)
-
-# Initialize DisplayManager
-display_manager = DisplayManager()
+tgpt = TGPT(display_manager.expression_images, provider="sky", preprompt=preprompt)
 
 
 # Prompt

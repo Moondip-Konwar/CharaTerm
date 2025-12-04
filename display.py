@@ -71,29 +71,41 @@ class DisplayManager:
         processed_reponse: dict[str, str] = self.process_response(response)
         print(processed_reponse)
 
-        for current_expression_image in processed_reponse:
+        for key in processed_reponse:
 
-            # Clear
-            if self.clear_screen:
-                utils.clear_screen()
-            print()  # Do not remove
+            # Process key
+            if key == "exec":
+                command = processed_reponse[key]
+                print("\nRequest to execute: ", command)
+                run = input("Allow? (y/N): ")
+                if run.lower() == "y" or run.lower() == "yes":
+                    subprocess.run(command, shell=True)
 
-            # Render Image
-            emotion_image_path: str = os.path.join(
-                self.expressions_dir, current_expression_image
-            )
-            self.render_ascii_image(emotion_image_path)
-            print()
+            else:
+                self._chatbot_respond(processed_reponse, key)
 
-            # Render Text
-            self.typewrite_text(processed_reponse[current_expression_image])
-            print()
+    def _chatbot_respond(self, processed_reponse, current_expression_image):
+        # Clear
+        if self.clear_screen:
+            utils.clear_screen()
+        print()  # Do not remove
 
-            # Delay before next emotion
-            if (
-                len(processed_reponse.keys()) > 1
-                and current_expression_image != list(processed_reponse.keys())[-1]
-            ):
-                for _i in range(3):
-                    print(".", end="", flush=True)
-                    time.sleep(0.5)
+        # Render Image
+        emotion_image_path: str = os.path.join(
+            self.expressions_dir, current_expression_image
+        )
+        self.render_ascii_image(emotion_image_path)
+        print()
+
+        # Render Text
+        self.typewrite_text(processed_reponse[current_expression_image])
+        print()
+
+        # Delay before next emotion
+        if (
+            len(processed_reponse.keys()) > 1
+            and current_expression_image != list(processed_reponse.keys())[-1]
+        ):
+            for _i in range(3):
+                print(".", end="", flush=True)
+                time.sleep(0.5)

@@ -5,6 +5,7 @@ import subprocess
 class TGPT:
     def __init__(
         self,
+        expressions_images: list[str],
         preprompt: str = "",
         provider: str = "phind",
         session_file: str | None = None,
@@ -16,6 +17,7 @@ class TGPT:
 
         # Setup funcs
         self.load_session()
+        self.chat_history.append(f"SYSTEM: Available expressions: {expressions_images}")
         self.set_provider(provider)
 
     def set_provider(self, provider: str):
