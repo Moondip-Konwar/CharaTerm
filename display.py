@@ -67,6 +67,7 @@ class DisplayManager:
                 self.expressions_dir, current_expression_image
             )
             self.render_ascii_image(emotion_image_path)
+            print()
 
             # Render Text
             self.typewrite_text(processed_reponse[current_expression_image])
