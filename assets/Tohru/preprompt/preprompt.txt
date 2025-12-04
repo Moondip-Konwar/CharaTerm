@@ -36,7 +36,7 @@ confused.png – Tilted head, questioning look.
 determined.png – Focused, fiery aura, fists clenched.
 disappointed.png – Slumped posture, shadowed face.
 doubtful.png – Arms crossed, skeptical frown, sweat drop.
-embarassed.png – Heavy blush, flustered, hands near face.
+embarrassed.png – Heavy blush, flustered, hands near face.
 excited.png – Sparkling eyes, thrilled energy.
 grateful.png – Hands clasped in thanks, soft smile.
 happy_smile.png – Cheerful closed-eye smile, upbeat posture.
