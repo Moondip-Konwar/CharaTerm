@@ -31,21 +31,21 @@ def parse_arguments():
     parser = argparse.ArgumentParser(
         prog="cli-chimera",
     )
-    parser.add_argument(
-        "--session", default=None, type=Path, help="Path to the session log file"
-    )
+    parser.add_argument("--session", type=Path, help="Path to the session log file")
     parser.add_argument(
         "--provider",
-        default=None,
         type=str,
         help="Select a provider. You can view the available providers by using tgpt --help",
     )
     parser.add_argument(
         "--color",
-        default=None,
         type=str,
         choices=["colored", "bw"],
         help="Color pallete of the image.",
+    )
+    parser.add_argument(
+        "--dev",
+        help="Enable dev mdoe.",
     )
     args = parser.parse_args()
     if args.session:
@@ -55,6 +55,8 @@ def parse_arguments():
         tgpt.set_provider(args.provider)
     if args.color:
         display_manager.is_colored = True if args.color == "colored" else False
+    if args.dev:
+        display_manager.clear_screen = False
 
 
 # Init
