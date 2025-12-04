@@ -1,6 +1,5 @@
 import os
-
-import utils
+import subprocess
 
 
 class TGPT:
@@ -28,8 +27,10 @@ class TGPT:
         else:
             self.chat_history.append(f"USER: {prompt}")
 
-        result = utils.run_command(
-            ["tgpt", "--quiet", "\n".join(self.chat_history)], shell=False
+        result = subprocess.run(
+            ["tgpt", "--quiet", "\n".join(self.chat_history)],
+            text=True,
+            capture_output=True,
         ).stdout
         self.chat_history.append(f"YOU: {result}")
         self.save_session()

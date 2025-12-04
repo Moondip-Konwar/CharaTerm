@@ -1,13 +1,4 @@
-import subprocess
 import os
-
-def run_command(
-    args: list[str] | str, capture_output=True, shell=True
-) -> subprocess.CompletedProcess:
-    result = subprocess.run(
-        args, capture_output=capture_output, shell=shell, check=True, text=True
-    )
-    return result
 
 
 def move_cursor(row: int, col: int):
@@ -28,5 +19,3 @@ def get_files_in_dir(dir) -> list[str]:
             result.append(item)
 
     return result
-
-
