@@ -9,9 +9,12 @@ from tgpt import TGPT
 display_manager = DisplayManager()
 
 # Initialize TGPT
-with open("preprompt.txt", "r") as file:
+preprompt_file_path: str = os.path.join(
+    display_manager.expressions_dir, "preprompt", "preprompt.txt"
+)
+with open(preprompt_file_path, "r") as file:
     preprompt = file.read()
-tgpt = TGPT(display_manager.expression_images, provider="sky", preprompt=preprompt)
+tgpt = TGPT(provider="sky", preprompt=preprompt)
 
 
 # Prompt
