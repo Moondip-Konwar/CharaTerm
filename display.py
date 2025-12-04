@@ -41,7 +41,7 @@ class DisplayManager:
                 "--format=symbols",
                 "--symbols=all",
                 f"--colors={colors}",
-                f"--size=x{self.img_height}",
+                f"--size={self.terminal_size[0] - 1}x{self.img_height}",
                 image_path,
             ],
             capture_output=False,
@@ -98,8 +98,9 @@ class DisplayManager:
         print()
 
         # Render Text
-        self.typewrite_text(processed_reponse[current_expression_image])
-        print()
+        self.typewrite_text(
+            f"{self.character.capitalize()}: {processed_reponse[current_expression_image]}"
+        )
 
         # Delay before next emotion
         if (
@@ -109,3 +110,5 @@ class DisplayManager:
             for _i in range(3):
                 print(".", end="", flush=True)
                 time.sleep(0.5)
+        else:
+            print()
