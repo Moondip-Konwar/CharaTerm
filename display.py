@@ -1,7 +1,8 @@
 import os
+import subprocess
 import time
+from typing import Literal
 
-import emotions
 import utils
 
 
@@ -9,60 +10,73 @@ class DisplayManager:
     def __init__(
         self,
         leave_lines: int = 10,  # Number to lines to leave below the image; affects img height
-        emotions_dir: str = "assets/emotions",
-        typewrite_speed: float = 0.02,  # Delay between each character
-        image_file_extension: str = "png",
+        character: Literal["Tohru", "Sora"] = "Tohru",
+        typewrite_delay: float = 0.05,  # Delay between each character
     ) -> None:
 
         # Size Properties
         self.terminal_size: tuple[int, int] = os.get_terminal_size()
         self.img_height: int = self.terminal_size[1] - leave_lines
 
-        # Image Properties
-        self.emotions_dir: str = emotions_dir
-        self.image_file_extension: str = image_file_extension
+        # Character Properties
+        self.character = character
+        self.expressions_dir: str = os.path.join("assets", character)
+        self.expression_images: list[str] = utils.get_files_in_dir(self.expressions_dir)
 
         # Reponse Properties
-        self.parsed_response: dict[str, str] = {}
-        self.typewrite_speed: float = typewrite_speed
+        self.typewrite_delay: float = typewrite_delay
 
-    def render_ascii_image(self, emotion_image: str) -> None:
-        emotion_image_path: str = os.path.join(self.emotions_dir, emotion_image)
-        if not os.path.isfile(emotion_image_path):
-            Exception(f"{emotion_image_path} is not a valid file.")
-            return
-
-        # cmd = f"jp2a --color --height={self.img_height} '{emotion_image_path}'"
-        cmd = f"chafa --fill=block --symbols=block --size=x{self.img_height} '{emotion_image_path}'"
-        _result = utils.run_command(
-            cmd,
+    def render_ascii_image(self, image_path: str) -> None:
+        subprocess.run(
+            ["chafa", f"--size=x{self.img_height}", image_path],
             capture_output=False,
-            shell=True,
         )
 
     def typewrite_text(self, text: str):
         for chr in text:
-            time.sleep(self.typewrite_speed)
+            time.sleep(self.typewrite_delay)
             print(chr, end="", flush=True)
 
-        print("")
+    def process_response(
+        self, response: str
+    ) -> dict[str, str]:  # {emotion_image_path: str}
+        result: dict[str, str] = {}
+        response = response.strip()
+        substrings: list[str] = response.split("[")
+
+        for string in substrings:
+            word = string.split(" ")[0]
+            if word.endswith("]"):
+                emotion = word.removesuffix("]")
+                result[emotion] = " ".join(string.split(" ")[1:])
+
+        return result
 
     def show_response(self, response: str):
-        self.parsed_response = emotions.parse_response(response)  # {emotion: str}
-        print(self.parsed_response)
+        processed_reponse: dict[str, str] = self.process_response(response)
+        print(processed_reponse)
 
-        for current_emotion in self.parsed_response:
+        for current_expression_image in processed_reponse:
+
+            # Clear
             utils.clear_screen()
             print()  # Do not remove
-            self.render_ascii_image(
-                f"{current_emotion}_catpucchin.{self.image_file_extension}"
+
+            # Render Image
+            emotion_image_path: str = os.path.join(
+                self.expressions_dir, current_expression_image
             )
+            self.render_ascii_image(emotion_image_path)
+
+            # Render Text
+            self.typewrite_text(processed_reponse[current_expression_image])
             print()
-            self.typewrite_text(self.parsed_response[current_emotion])
+
+            # Delay before next emotion
             if (
-                len(self.parsed_response.keys()) > 1
-                and current_emotion != list(self.parsed_response.keys())[-1]
+                len(processed_reponse.keys()) > 1
+                and current_expression_image != list(processed_reponse.keys())[-1]
             ):
-                for _i in range(4):
-                    time.sleep(1)
+                for _i in range(3):
                     print(".", end="", flush=True)
+                    time.sleep(0.5)
