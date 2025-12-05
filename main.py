@@ -123,4 +123,4 @@ if __name__ == "__main__":
             is_system_prompt=True,
             is_reply_required=False,
         )
-        print("Exiting program...")
+        print("\nExiting program...")
