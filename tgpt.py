@@ -56,5 +56,6 @@ class TGPT:
 
     def load_session(self) -> None:
         if self.session_file:
-            with open(self.session_file, "r") as file:
-                self.chat_history = file.readlines()
+            if os.path.exists(self.session_file):
+                with open(self.session_file, "r") as file:
+                    self.chat_history = file.readlines()
