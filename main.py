@@ -23,7 +23,7 @@ def parse_arguments():
     parser.add_argument(
         "--provider",
         type=str,
-        help="Select a provider. You can view the available providers by using tgpt --help",
+        help="Select a provider. Available providers to use: isou, koboldai, sky, pollinations and phind. You can view the available providers by using tgpt --help",
     )
     parser.add_argument(
         "--character",
