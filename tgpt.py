@@ -21,25 +21,33 @@ class TGPT:
     def set_provider(self, provider: str):
         os.environ["AI_PROVIDER"] = provider
 
-    def ask(self, prompt: str, is_system_prompt: bool = False) -> str:
+    def ask(
+        self,
+        prompt: str,
+        is_system_prompt: bool = False,
+        is_reply_required: bool = True,
+    ) -> str:
         if is_system_prompt:
             self.chat_history.append(f"SYSTEM: {prompt}")
         else:
             self.chat_history.append(f"USER: {prompt}")
 
-        result = subprocess.run(
-            ["tgpt", "--quiet", "\n".join(self.chat_history)],
-            text=True,
-            capture_output=True,
-        )
-        if result.stderr:
-            print(
-                f"ERROR stderr:{result.stderr} stdout:{result.stdout}. Try using another provider."
+        response = ""
+        if is_reply_required:
+            result = subprocess.run(
+                ["tgpt", "--quiet", "\n".join(self.chat_history)],
+                text=True,
+                capture_output=True,
             )
+            if result.stderr:
+                print(
+                    f"ERROR stderr:{result.stderr} stdout:{result.stdout}. Try using another provider."
+                )
 
-        self.chat_history.append(f"YOU: {result.stdout}")
+            response = result.stdout
+            self.chat_history.append(f"YOU: {response}")
         self.save_session()
-        return result.stdout
+        return response
 
     def save_session(self) -> None:
         if self.session_file:

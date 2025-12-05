@@ -76,7 +76,7 @@ if os.path.exists(preprompt_file_path):
         preprompt = file.read()
 
 # Initialize TGPT
-tgpt: TGPT = TGPT(provider=provider, preprompt=preprompt)
+tgpt: TGPT = TGPT(provider=provider, preprompt=preprompt, session_file=session_file)
 
 
 # Init
@@ -115,4 +115,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        tgpt.ask(
+            "The user closed the program.",
+            is_system_prompt=True,
+            is_reply_required=False,
+        )
+        print("Exiting program...")
