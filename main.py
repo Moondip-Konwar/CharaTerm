@@ -12,8 +12,10 @@ display_manager = DisplayManager()
 preprompt_file_path: str = os.path.join(
     display_manager.expressions_dir, "preprompt", "preprompt.txt"
 )
-with open(preprompt_file_path, "r") as file:
-    preprompt = file.read()
+preprompt = ""
+if os.path.exists(preprompt_file_path):
+    with open(preprompt_file_path, "r") as file:
+        preprompt = file.read()
 tgpt = TGPT(provider="sky", preprompt=preprompt)
 
 
