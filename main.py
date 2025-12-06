@@ -1,7 +1,6 @@
 import argparse
 import os
 from pathlib import Path
-from random import choices
 
 from display import DisplayManager
 from tgpt import TGPT
@@ -11,7 +10,6 @@ provider: str = "sky"
 character: str = "Tohru"
 is_colored: bool = True
 clear_screen: bool = True
-session_file: str = "session.log"
 
 
 # Arguments
@@ -61,6 +59,10 @@ def parse_arguments():
         clear_screen = False
 
 
+# Arguments
+parse_arguments()
+session_file: str = f"{character}_session.log"
+
 # Initialize DisplayManager
 display_manager: DisplayManager = DisplayManager(
     is_colored=is_colored, clear_screen=clear_screen, character=character
@@ -81,8 +83,6 @@ tgpt: TGPT = TGPT(provider=provider, preprompt=preprompt, session_file=session_f
 
 # Init
 def init():
-    # Arguments
-    parse_arguments()
 
     # Greeting
     response = tgpt.ask(
