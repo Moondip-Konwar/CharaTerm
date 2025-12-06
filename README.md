@@ -25,8 +25,8 @@ Refer to their respective repositories for installation instructions.
 Clone the repository:
 
 ```
-git clone https://github.com/Moondip-Konwar/charaterm.git
-cd charaterm
+git clone https://github.com/Moondip-Konwar/CharaTerm.git
+cd CharaTerm
 ```
 
 Install Python dependencies:
